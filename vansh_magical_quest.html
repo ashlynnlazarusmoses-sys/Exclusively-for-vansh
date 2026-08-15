@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vansh's Magical Quest 💗</title>
+<style>
+*{box-sizing:border-box} html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{background:radial-gradient(circle at top,#ffd9ee 0,#ff9dcc 35%,#8d4c9f 100%);color:#fff;overflow-x:hidden}
+button{font:inherit;border:0;cursor:pointer}
+.screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;position:relative}
+.card{width:min(92vw,700px);padding:32px 24px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.15);backdrop-filter:blur(16px);border-radius:30px;box-shadow:0 20px 70px rgba(74,24,85,.25);text-align:center}
+h1{font-size:clamp(2.3rem,10vw,5rem);margin:.2em 0;text-shadow:0 4px 20px #7b327d}
+h2{font-size:clamp(1.7rem,7vw,3rem);margin:.2em 0}
+p{line-height:1.6}
+.magic-btn{padding:14px 22px;border-radius:999px;background:#fff;color:#b53d83;font-weight:800;box-shadow:0 8px 25px rgba(91,26,90,.2);margin:8px;transition:.2s}
+.magic-btn:hover{transform:translateY(-2px) scale(1.02)}
+.hidden{display:none!important}.sparkle{position:fixed;pointer-events:none;animation:float 5s linear infinite;opacity:.7}
+@keyframes float{0%{transform:translateY(100vh) rotate(0)}100%{transform:translateY(-10vh) rotate(360deg)}}
+#map{background:linear-gradient(180deg,#38245e,#a84c92 65%,#ffc0dc)}
+.locations{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:24px}
+.place{padding:20px 10px;border-radius:24px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:white;transition:.2s}
+.place:hover{transform:translateY(-4px);background:rgba(255,255,255,.22)}
+.memories{display:grid;gap:14px;margin-top:20px}
+.memory{padding:18px;border-radius:22px;background:rgba(255,255,255,.16);text-align:left}
+.memory b{font-size:1.05rem}.memory p{margin-bottom:0}
+#game{background:linear-gradient(180deg,#4d2d76,#d45b9b)}
+#arena{height:55vh;min-height:380px;position:relative;overflow:hidden;border-radius:28px;background:rgba(255,255,255,.1);margin:18px 0;border:1px solid rgba(255,255,255,.25)}
+.heart{position:absolute;font-size:34px;animation:fall 3.5s linear forwards;user-select:none}
+@keyframes fall{from{top:-50px}to{top:100%}}
+.score{font-size:1.4rem;font-weight:800}
+#letter{background:linear-gradient(180deg,#f79ac7,#8d568e)}
+.envelope{font-size:100px;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.note{background:#fff5fb;color:#74365f;border-radius:25px;padding:25px;text-align:left;box-shadow:0 15px 45px rgba(69,20,66,.2);white-space:pre-line}
+.final{font-size:1.5rem;font-weight:800}
+.small{opacity:.85;font-size:.9rem}
+@media(max-width:520px){.locations{grid-template-columns:1fr}.card{padding:26px 17px}}
+</style>
+</head>
+<body>
+<div id="sparkles"></div>
+
+<section id="welcome" class="screen">
+  <div class="card">
+    <div style="font-size:4rem">🌙✨</div>
+    <h1>Vansh</h1>
+    <h2>your magical quest awaits 💗</h2>
+    <p>A very serious, extremely important, definitely-not-silly mission has been prepared for you.</p>
+    <button class="magic-btn" onclick="startMagic()">✨ Enter the magic</button>
+    <p class="small">🔊 Music starts when you tap the button. Add your own audio file later if you want.</p>
+  </div>
+</section>
+
+<section id="map" class="screen hidden">
+  <div class="card">
+    <div style="font-size:3rem">🏰🌸🔮</div>
+    <h2>Vansh's Magical World</h2>
+    <p>Explore the places below. Some secrets are hiding where you least expect them. 👀</p>
+    <div class="locations">
+      <button class="place" onclick="show('memories')">🌸<br><b>Memory Garden</b></button>
+      <button class="place" onclick="fortune()">🔮<br><b>Fortune Teller</b></button>
+      <button class="place" onclick="potion()">🧁<br><b>Love Potion Lab</b></button>
+      <button class="place" onclick="show('game')">🎮<br><b>Heart Quest</b></button>
+      <button class="place" onclick="show('letter')">💌<br><b>Mystery Letter</b></button>
+      <button class="place" onclick="secret()">🌙<br><b>Suspicious Moon</b></button>
+    </div>
+  </div>
+</section>
+
+<section id="memories" class="screen hidden">
+ <div class="card">
+  <h2>🌸 Memory Garden</h2>
+  <p>Five little pieces of our chaos. 💗</p>
+  <div class="memories">
+   <div class="memory"><b>😂 The Laughing Curse</b><p>Us laughing endlessly. Somehow we start and then absolutely forget how to stop.</p></div>
+   <div class="memory"><b>📸 The Snap Collection</b><p>Cute lil snaps of yours. Obviously they deserve their own magical corner. 🎀</p></div>
+   <div class="memory"><b>💗 The Very Official Contract™</b><p>My waist is completely yours. Consider this an extremely unofficial magical clause. 😭</p></div>
+   <div class="memory"><b>🧠 Professor Vansh</b><p>Major GK knowledge from you 💔✋🏻 I never ordered a personal encyclopedia but here we are.</p></div>
+   <div class="memory"><b>🌙 The Sleepy Call Chronicles</b><p>Sleepy and drunk calls? Love em personally. Some of our most chaotic little moments. 💗</p></div>
+  </div>
+  <button class="magic-btn" onclick="show('map')">← Back to the map</button>
+ </div>
+</section>
+
+<section id="game" class="screen hidden">
+ <div class="card">
+  <h2>🎮 Catch the Hearts!</h2>
+  <p>Tap the falling 💗 before they disappear. Get <b>15 hearts</b> to unlock the final room!</p>
+  <div class="score">Hearts: <span id="score">0</span> / 15</div>
+  <div id="arena"></div>
+  <button class="magic-btn" onclick="startGame()">▶ Start / Restart</button>
+  <button class="magic-btn" onclick="show('map')">← Map</button>
+ </div>
+</section>
+
+<section id="letter" class="screen hidden">
+ <div class="card">
+  <div class="envelope">💌</div>
+  <h2>A little something from Ashlynn</h2>
+  <p>Click the envelope when you're ready...</p>
+  <button class="magic-btn" onclick="openLetter()">Open the letter 💗</button>
+  <div id="noteArea" class="hidden">
+   <div class="note">
+Hey love!
+
+I know i made a mistake and i genuinely am sorry for it. Yk i love you and i always will.. i don’t come to you just because i wanna be happy, i come to you because i feel happy around you because i love you and that feeling will never ever change
+   </div>
+   <p class="final">You have successfully completed the world's most unnecessarily complicated way of receiving a cute message. 😭💗</p>
+   <p>Reward: unlimited love + one very annoying Ashlynn. 🎀</p>
+   <button class="magic-btn" onclick="confetti()">✨ One last surprise</button>
+  </div>
+  <br><button class="magic-btn" onclick="show('map')">← Back to the map</button>
+ </div>
+</section>
+
+<audio id="music" loop></audio>
+
+<script>
+let score=0, gameTimer=null, moonClicks=0;
+const ids=['welcome','map','memories','game','letter'];
+function show(id){ids.forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0)}
+function startMagic(){
+  show('map');
+  // Put your own licensed audio file in the same folder and name it music.mp3
+  const m=document.getElementById('music'); m.src='music.mp3'; m.play().catch(()=>{});
+}
+function fortune(){
+ const lines=['The crystal ball says: someone thinks you are VERY cute. 👀💗','Prediction: an unreasonable amount of affection is heading your way.','The stars confirm you are officially Ashlynn-approved. ✨','Warning: you may be attacked by compliments.','Your future contains laughter, chaos and a suspicious amount of love.'];
+ alert('🔮 VERY PROFESSIONAL FORTUNE TELLER\\n\\n'+lines[Math.floor(Math.random()*lines.length)]);
+}
+function potion(){
+ const x=prompt('🧁 Choose a potion ingredient: strawberry, glitter, or chocolate?');
+ if(!x)return;
+ alert(['strawberry','glitter','chocolate'].includes(x.toLowerCase())?'✨ Potion successful! Side effect: extreme cuteness. 💗':'💀 You created CHAOS. Try again with a magical ingredient!');
+}
+function secret(){
+ moonClicks++;
+ if(moonClicks<5) alert('🌙 The moon is suspicious... Click it again. 👀');
+ else {moonClicks=0;alert('🌙 SECRET UNLOCKED!\\n\\nI knew you would keep clicking. 😭💗');}
+}
+function startGame(){
+ score=0; document.getElementById('score').textContent=score; clearInterval(gameTimer);
+ const arena=document.getElementById('arena'); arena.innerHTML='';
+ gameTimer=setInterval(()=>{
+   const h=document.createElement('button'); h.className='heart'; h.textContent='💗';
+   h.style.left=(Math.random()*90)+'%'; h.style.animationDuration=(2.2+Math.random()*2)+'s';
+   h.onclick=()=>{score++;document.getElementById('score').textContent=score;h.remove();if(score>=15){clearInterval(gameTimer);setTimeout(()=>{alert('🏆 QUEST COMPLETE!\\n\\nThe final room is unlocked. 💌');show('letter')},250)}}; 
+   arena.appendChild(h); setTimeout(()=>h.remove(),4500);
+ },450);
+}
+function openLetter(){document.getElementById('noteArea').classList.remove('hidden');confetti()}
+function confetti(){
+ for(let i=0;i<35;i++){const s=document.createElement('div');s.textContent=['💗','✨','🌸','🎀'][Math.floor(Math.random()*4)];s.className='sparkle';s.style.left=Math.random()*100+'vw';s.style.animationDuration=(2+Math.random()*3)+'s';s.style.fontSize=(15+Math.random()*22)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),5500)}
+}
+for(let i=0;i<18;i++){const s=document.createElement('div');s.textContent='✦';s.className='sparkle';s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*5+'s';s.style.fontSize=(10+Math.random()*18)+'px';document.body.appendChild(s)}
+</script>
+</body>
+</html>
